@@ -106,7 +106,7 @@ Dataset:
         model: http://xmlns.com/foaf/0.1/Agent
         type: Property
     description:
-      description: LanguageProperty. This property contains a free-text account of the Dataset. This property can be repeated for parallel language versions of the description.
+      description: This property contains a free-text account of the Dataset. This property can be repeated for parallel language versions of the description.
       oneOf:
         - properties:
             languageMap:
@@ -190,6 +190,7 @@ Dataset:
             type: Property
       x-ngsi:
         model: http://purl.org/dc/terms/description
+        type: LanguageProperty
     dissemination:
       description: 'Dissemination level according to MELODA5 communication dimension: * Level1Dissemination: communication/dissemination not systematic. * Level2Dissemination: available resources on updates (i.e., RSS feed). * Level3Dissemination: proactive dissemination/push dissemination (information automatic and timely).'
       enum:
@@ -1296,7 +1297,7 @@ Dataset:
         model: http://www.w3.org/2004/02/skos/core#Concept
         type: Property
     title:
-      description: LanguageProperty. This property contains a name given to the Dataset. This property can be repeated for parallel language versions of the name.
+      description: This property contains a name given to the Dataset. This property can be repeated for parallel language versions of the name.
       oneOf:
         - properties:
             languageMap:
@@ -1380,6 +1381,7 @@ Dataset:
             type: Property
       x-ngsi:
         model: http://purl.org/dc/terms/title
+        type: LanguageProperty
     type:
       description: NGSI type. It has to be Dataset.
       enum:

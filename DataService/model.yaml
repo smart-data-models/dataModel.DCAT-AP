@@ -1,6 +1,11 @@
 DataService:
   description: Data Service adapted from DCAT-AP 3.0.0 specification, but extended with additional properties and compatible with NGSI standard
   properties:
+    accessMechanism:
+      description: How the information can be accessed (Web access or unique URL parameters to dataset, Web Access unique with parameters to single data, API or query language,...).
+      type: string
+      x-ngsi:
+        type: Property
     accessRights:
       description: This property MAY include information regarding access or restrictions based on privacy, security, or other policies.
       type: string
@@ -110,7 +115,7 @@ DataService:
         model: http://www.w3.org/ns/dcat#contactPoint
         type: Property
     description:
-      description: LanguageProperty. A free-text account of the Data Service.
+      description: A free-text account of the Data Service.
       oneOf:
         - properties:
             languageMap:
@@ -194,6 +199,18 @@ DataService:
             type: Property
       x-ngsi:
         model: http://purl.org/dc/terms/description
+        type: LanguageProperty
+    dissemination:
+      description: A summary of the dissemination effort that is done by the organisation (not systematic, available resources on updates, proactive dissemination / push dissemination,...).
+      type: string
+      x-ngsi:
+        type: Property
+    disseminationOrganisation:
+      description: The organisation in charge of the dissemenation of the Data Service.
+      type: string
+      x-ngsi:
+        model: http://xmlns.com/foaf/0.1/Agent
+        type: Relationship
     endpointDescription:
       description: This property contains a description of the services available via the end-points, including their operations, parameters etc. The property gives specific details of the actual endpoint instances, while dct:conformsTo is used to indicate the general standard or specification that the endpoints implement.
       items:
@@ -247,6 +264,12 @@ DataService:
       description: Unique identifier of the entity
       x-ngsi:
         type: Relationship
+    imageSource:
+      description: URL to an image that can be used to accompany the presentation of the Data Service.
+      type: string
+      x-ngsi:
+        model: https://schema.org/url
+        type: Property
     keyword:
       description: This property contains a keyword or tag, describing the Data Service.
       items:
@@ -1249,6 +1272,17 @@ DataService:
       x-ngsi:
         model: http://xmlns.com/foaf/0.1/Agent
         type: Property
+    reputation:
+      description: A summary of the reputation effort that is done by the organisation (no information, statistics or reports published on user's opinions, indicators or rankings on reputation of the data source,...).
+      type: string
+      x-ngsi:
+        type: Property
+    reputationOrganisation:
+      description: The organisation in charge of the reputation of the Data Service.
+      type: string
+      x-ngsi:
+        model: http://xmlns.com/foaf/0.1/Agent
+        type: Relationship
     servesDataset:
       description: This property refers to a collection of data that this data service can distribute.
       items:
@@ -1285,7 +1319,7 @@ DataService:
         model: http://www.w3.org/2004/02/skos/core#Concept
         type: Property
     title:
-      description: LanguageProperty. This property contains a name given to the Data Service. This property can be repeated for parallel language versions of the name.
+      description: This property contains a name given to the Data Service. This property can be repeated for parallel language versions of the name.
       oneOf:
         - properties:
             languageMap:
@@ -1369,6 +1403,7 @@ DataService:
             type: Property
       x-ngsi:
         model: http://purl.org/dc/terms/title
+        type: LanguageProperty
     type:
       description: NGSI Entity type. It has to be DataService.
       enum:
@@ -1382,6 +1417,18 @@ DataService:
       x-ngsi:
         model: https://schema.org/url
         type: Property
+    version:
+      description: The version indicator (name or identifier) of a resource.
+      type: string
+      x-ngsi:
+        model: https://www.w3.org/ns/dcat#version
+        type: Property
+    versionNotes:
+      description: A description of changes between this version and the previous version of the resource.
+      type: string
+      x-ngsi:
+        model: https://www.w3.org/TR/vocab-adms/#adms-versionnotes
+        type: Property
   required:
     - endpointURL
     - id
@@ -1393,4 +1440,4 @@ DataService:
   x-license-url: https://github.com/smart-data-models/dataModel.DCAT-AP/blob/master/DataService/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.DCAT-AP/DataService/schema.json
   x-model-tags: WATERVERSE
-  x-version: 1.0.0
+  x-version: 1.0.1
