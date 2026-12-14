@@ -1,52 +1,125 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CatalogueRecord: 
-      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/CatalogueRecord/model.yaml#/CatalogueRecord"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.DCAT-AP/CatalogueRecord/swagger.yaml
 info:
-  description:  |
-    This is a Catalogue Record belonging to a dataset according to the DCAT-AP standard 2.1.1
   title: CatalogueRecord
-  version: "1.0.1"
-openapi: "3.0.0"
-
+  description: This is a Catalogue Record belonging to a dataset according to the DCAT-AP standard 2.1.1
+  version: 1.0.1
+externalDocs:
+  description: CatalogueRecord data model
+  url: https://github.com/smart-data-models/dataModel.DCAT-AP/tree/master/CatalogueRecord
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getCatalogueRecordEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - CatalogueRecord
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CatalogueRecord
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CatalogueRecord'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/CatalogueRecord/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/CatalogueRecord/examples/example.json"
+                  - id: urn:ngsi-ld:CatalogueRecord:id:KFTL:88140679
+                    type: CatalogueRecord
+                    address:
+                      streetAddress: 2, rue Mercier
+                      addressLocality: Luxembourg
+                      addressRegion: Luxembourg
+                      addressCountry: Luxembourg
+                      postalCode: '2985'
+                      postOfficeBoxNumber: ''
+                    areaServed: European Union and beyond
+                    modified: '2021-07-02T18:37:55Z'
+                    description:
+                    - Catalogue record of the solar system open data portal
+                    language:
+                    - EN
+                    - ES
+                    location:
+                      type: Point
+                      coordinates:
+                      - 36.633152
+                      - -85.183315
+                    primaryTopic: Public administration
+                    title:
+                    - Example of catalogue record
+                    - Ejemplo de registro de catálogo
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DCAT-AP/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/CatalogueRecord/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/CatalogueRecord/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:CatalogueRecord:id:KFTL:88140679
+                    type: CatalogueRecord
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: 2, rue Mercier
+                        addressLocality: Luxembourg
+                        addressRegion: Luxembourg
+                        addressCountry: Luxembourg
+                        postalCode: '2985'
+                        postOfficeBoxNumber: ''
+                    language:
+                      type: Property
+                      value:
+                      - EN
+                      - ES
+                    listingDate:
+                      type: Property
+                      value: '2021-07-02T18:37:55Z'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 36.633152
+                        - -85.183315
+                    modified:
+                      type: Property
+                      value: '2021-07-02T18:37:55Z'
+                    primaryTopic:
+                      type: Property
+                      value: Public administration
+                    title:
+                      type: Property
+                      value:
+                      - Example of catalogue record
+                      - Ejemplo de registro de catálogo
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DCAT-AP/master/context.jsonld
+components:
+  schemas:
+    CatalogueRecord:
+      $ref: https://smart-data-models.github.io/dataModel.DCAT-AP/CatalogueRecord/model.yaml#/CatalogueRecord

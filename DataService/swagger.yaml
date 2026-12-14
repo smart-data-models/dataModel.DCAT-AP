@@ -1,52 +1,300 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    DataService: 
-      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/DataService/model.yaml#/DataService"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.DCAT-AP/DataService/swagger.yaml
 info:
-  description:  |
-    Data Service adapted from DCAT-AP 3.0.0 specification, but extended with additional properties and compatible with NGSI standard
   title: DataService
-  version: "1.0.0"
-openapi: "3.0.0"
-
+  description: Data Service adapted from DCAT-AP 3.0.0 specification, but extended with additional properties and compatible with NGSI standard
+  version: 1.0.1
+externalDocs:
+  description: DataService data model
+  url: https://github.com/smart-data-models/dataModel.DCAT-AP/tree/master/DataService
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getDataServiceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - DataService
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - DataService
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/DataService'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/DataService/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/DataService/examples/example.json"
+                  - id: urn:ngsi-ld:DataService:id:JBDJ:56257192
+                    type: DataService
+                    accessRights: No restrictions to access the data but APi requests limit, 5000 requests per hour
+                    address:
+                      addressCountry: Luxembourg
+                      addressLocality: Luxembourg
+                      addressRegion: Luxembourg
+                      postOfficeBoxNumber: ''
+                      postalCode: '2985'
+                      streetAddress: 2, rue Mercier
+                    applicableLegislation:
+                    - Regulation 883/2004
+                    - Regulation 465/2012
+                    areaServed: European Union and beyond
+                    conformsTo:
+                    - OGC WFS API
+                    contactPoint:
+                    - email: wheatfarm@email.com
+                    - email: vehiculoelectrico@ava.es
+                    description:
+                      languageMap:
+                        en: Data service of the european open data portal
+                        de: Datendienst des Europäischen Portals für offene Daten
+                        es: Data service del portal europeo de datos abiertos
+                        fr: Service de données du portail européen de données ouvertes
+                        it: Servizio dati del Portale europeo dei dati aperti
+                        ja: 欧州オープンデータ・ポータルのデータサービス
+                        ko: 유럽 오픈 데이터 포털의 데이터 서비스
+                        zh: 欧洲开放数据门户的数据服务
+                        el: Υπηρεσία δεδομένων της Ευρωπαϊκής Πύλης Ανοικτών Δεδομένων
+                        nl: Dataservice van het Europese open dataportaal
+                        fi: Euroopan avoimen datan portaalin tietopalvelu
+                    endpointDescription:
+                    - SPARQL end point without authentication
+                    - API compliant with CKAN specification
+                    endpointURL:
+                    - urn:ngsi-ld:DataServiceDCAT-AP:items:AFGI:79071729
+                    - urn:ngsi-ld:DataServiceDCAT-AP:items:JAZP:97999812
+                    format:
+                    - CSV
+                    - JSON
+                    keyword:
+                    - Data Service
+                    - CKAN
+                    landingPage:
+                    - https://dataservice.data
+                    - https://otherservice.data
+                    lastUpdated: '2021-07-01T10:27:59Z'
+                    license: GPL-1.0
+                    operationSpace:
+                      coordinates:
+                      - 72.564509
+                      - 11.125289
+                      type: Point
+                    page:
+                    - http://foo.org/how-to
+                    provenance:
+                    - '1'
+                    - '2'
+                    publisher: Comunidad de madrid
+                    servesDataset:
+                    - urn:ngsi-ld:Dataset:id:HUZY:41266715
+                    - urn:ngsi-ld:Dataset:id:HUZY:41266716
+                    theme:
+                    - Economy
+                    - Tourism
+                    title:
+                      languageMap:
+                        en: Data service of the european open data portal
+                        de: Datendienst des Europäischen Portals für offene Daten
+                        es: Data service del portal europeo de datos abiertos
+                        fr: Service de données du portail européen de données ouvertes
+                        it: Servizio dati del Portale europeo dei dati aperti
+                        ja: 欧州オープンデータ・ポータルのデータサービス
+                        ko: 유럽 오픈 데이터 포털의 데이터 서비스
+                        zh: 欧洲开放数据门户的数据服务
+                        el: Υπηρεσία δεδομένων της Ευρωπαϊκής Πύλης Ανοικτών Δεδομένων
+                        nl: Dataservice van het Europese open dataportaal
+                        fi: Euroopan avoimen datan portaalin tietopalvelu
+                    imageSource: https://images.app.goo.gl/ZYWsnKdMG7eaKBs18
+                    version: '1.0'
+                    versionNotes: Improved the performance of the Data Service
+                    disseminationOrganisation: urn:ngsi-ld:City:ComunidadMadrid
+                    dissemination: Available resources on updates.
+                    reputationOrganisation: urn:ngsi-ld:City:ComunidadMadrid
+                    reputation: Statistics or reports published on user's opinions.
+                    accessMechanism: The Data Service is accessible via an API.
+                    validationSchema: https://smart-data-models.github.io/dataModel.DCAT-AP/DataService/schema.json
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.DCAT-AP/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/DataService/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/DataService/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:DataService:id:JBDJ:56257192
+                    type: DataService
+                    accessRights:
+                      type: Property
+                      value: No restrictions to access the data but APi requests limit, 5000 requests per hour
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: 2, rue Mercier
+                        addressLocality: Luxembourg
+                        addressRegion: Luxembourg
+                        addressCountry: Luxembourg
+                        postalCode: '2985'
+                        postOfficeBoxNumber: ''
+                    applicableLegislation:
+                      type: Property
+                      value:
+                      - Regulation 883/2004
+                      - Regulation 465/2012
+                    areaServed:
+                      type: Property
+                      value: European Union and beyond
+                    conformsTo:
+                      type: Property
+                      value:
+                      - OGC WFS API
+                    contactPoint:
+                      type: Property
+                      value:
+                      - email: wheatfarm@email.com
+                      - email: vehiculoelectrico@ava.es
+                    description:
+                      type: LanguageProperty
+                      languageMap:
+                        en: Data service of the european open data portal
+                        de: Datendienst des Europäischen Portals für offene Daten
+                        es: Data service del portal europeo de datos abiertos
+                        fr: Service de données du portail européen de données ouvertes
+                        it: Servizio dati del Portale europeo dei dati aperti
+                        ja: 欧州オープンデータ・ポータルのデータサービス
+                        ko: 유럽 오픈 데이터 포털의 데이터 서비스
+                        zh: 欧洲开放数据门户的数据服务
+                        el: Υπηρεσία δεδομένων της Ευρωπαϊκής Πύλης Ανοικτών Δεδομένων
+                        nl: Dataservice van het Europese open dataportaal
+                        fi: Euroopan avoimen datan portaalin tietopalvelu
+                    endpointDescription:
+                      type: Property
+                      value:
+                      - SPARQL end point without authentication
+                      - API compliant with CKAN specification
+                    endpointURL:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:DataServiceDCAT-AP:items:AFGI:79071729
+                      - urn:ngsi-ld:DataServiceDCAT-AP:items:JAZP:97999812
+                    format:
+                      type: Property
+                      value:
+                      - CSV
+                      - JSON
+                    keyword:
+                      type: Property
+                      value:
+                      - Data Service
+                      - CKAN
+                    landingPage:
+                      type: Property
+                      value:
+                      - https://dataservice.data
+                      - https://otherservice.data
+                    lastUpdated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-07-01T10:27:59Z'
+                    license:
+                      type: Property
+                      value: GPL-1.0
+                    operationSpace:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 72.564509
+                        - 11.125289
+                    page:
+                      type: Property
+                      value:
+                      - http://foo.org/how-to
+                    provenance:
+                      type: Property
+                      value:
+                      - '1'
+                      - '2'
+                    publisher:
+                      type: Property
+                      value: Comunidad de madrid
+                    servesDataset:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Dataset:id:HUZY:41266715
+                      - urn:ngsi-ld:Dataset:id:HUZY:41266716
+                    theme:
+                      type: Property
+                      value:
+                      - Economy
+                      - Tourism
+                    title:
+                      type: LanguageProperty
+                      languageMap:
+                        en: Data service of the european open data portal
+                        de: Datendienst des Europäischen Portals für offene Daten
+                        es: Data service del portal europeo de datos abiertos
+                        fr: Service de données du portail européen de données ouvertes
+                        it: Servizio dati del Portale europeo dei dati aperti
+                        ja: 欧州オープンデータ・ポータルのデータサービス
+                        ko: 유럽 오픈 데이터 포털의 데이터 서비스
+                        zh: 欧洲开放数据门户的数据服务
+                        el: Υπηρεσία δεδομένων της Ευρωπαϊκής Πύλης Ανοικτών Δεδομένων
+                        nl: Dataservice van het Europese open dataportaal
+                        fi: Euroopan avoimen datan portaalin tietopalvelu
+                    validationSchema:
+                      type: Property
+                      value: https://smart-data-models.github.io/dataModel.DCAT-AP/DataService/schema.json
+                    imageSource:
+                      type: Property
+                      value: https://images.app.goo.gl/ZYWsnKdMG7eaKBs18
+                    version:
+                      type: Property
+                      value: '1.0'
+                      observedAt: '2025-06-12T14:00:00Z'
+                    versionNotes:
+                      type: Property
+                      value: Improved the performance of the Data Service
+                    disseminationOrganisation:
+                      type: Relationship
+                      object: urn:ngsi-ld:City:ComunidadMadrid
+                    dissemination:
+                      type: Property
+                      value: Available resources on updates.
+                    reputationOrganisation:
+                      type: Relationship
+                      object: urn:ngsi-ld:City:ComunidadMadrid
+                    reputation:
+                      type: Property
+                      value: Statistics or reports published on user's opinions.
+                    accessMechanism:
+                      type: Property
+                      value: The Data Service is accessible via an API.
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.DCAT-AP/context.jsonld
+components:
+  schemas:
+    DataService:
+      $ref: https://smart-data-models.github.io/dataModel.DCAT-AP/DataService/model.yaml#/DataService

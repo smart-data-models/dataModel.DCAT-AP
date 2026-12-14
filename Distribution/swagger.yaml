@@ -1,52 +1,220 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Distribution: 
-      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/Distribution/model.yaml#/Distribution"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.DCAT-AP/Distribution/swagger.yaml
 info:
-  description:  |
-    This is a distribution belonging ot a dataset according to the DCAT-AP standard 2.1.1
   title: Distribution
-  version: "1.0.2"
-openapi: "3.0.0"
-
+  description: This is a distribution belonging ot a dataset according to the DCAT-AP standard 2.1.1
+  version: 1.0.2
+externalDocs:
+  description: Distribution data model
+  url: https://github.com/smart-data-models/dataModel.DCAT-AP/tree/master/Distribution
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getDistributionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - Distribution
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Distribution
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Distribution'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/Distribution/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/Distribution/examples/example.json"
+                  - id: urn:ngsi-ld:Distribution:id:NUZE:76215118
+                    type: Distribution
+                    accessService:
+                    - ''
+                    accessURL:
+                    - https://datos.comunidad.madrid/catalogo/dataset/134210b4-3fbc-457d-8064-18d6d8cc785e/resource/fca9a0ef-60b3-44bc-8a69-c17d607b122d/download/alojamientos_turisticos.csv
+                    address:
+                      addressCountry: Luxembourg
+                      addressLocality: Luxembourg
+                      addressRegion: Luxembourg
+                      postOfficeBoxNumber: ''
+                      postalCode: '24004'
+                      streetAddress: Luxembourg platz 2
+                    availability: 'yes'
+                    byteSize: 43503
+                    checksum: H3FR.
+                    compressionFormat: ''
+                    belongsToDataset: urn:ngsi-ld:Dataset:items:CHIF:23645981
+                    description:
+                    - Distribution of open data portals in csv
+                    page: []
+                    downloadURL:
+                    - urn:ngsi-ld:DistributionDCAT-AP:items:HVWX:12201868
+                    - urn:ngsi-ld:DistributionDCAT-AP:items:ICPI:96947751
+                    format: ' text/csv'
+                    hasPolicy: Open data policy.
+                    language:
+                    - EN
+                    - ES
+                    license: CC-BY
+                    conformsTo: []
+                    location:
+                      coordinates:
+                      - -67.057831
+                      - 67.968509
+                      type: Point
+                    mediaType: ''
+                    modified: '1986-03-28T19:56:43Z'
+                    packagingFormat: zip
+                    issued: '1997-05-06T05:04:10Z'
+                    rights: copyleft
+                    spatialResolutionInMeters:
+                    - 0.5
+                    - 0.5
+                    status: Withdrawn
+                    temporalResolution: PT15S
+                    title:
+                    - Dataset base
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DCAT-AP/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/Distribution/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/Distribution/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:Distribution:id:NUZE:76215118
+                    type: Distribution
+                    accessService:
+                      type: Property
+                      value:
+                      - ''
+                    accessURL:
+                      type: Property
+                      value:
+                      - https://datos.comunidad.madrid/catalogo/dataset/134210b4-3fbc-457d-8064-18d6d8cc785e/resource/fca9a0ef-60b3-44bc-8a69-c17d607b122d/download/alojamientos_turisticos.csv
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Luxembourg platz 2
+                        addressLocality: Luxembourg
+                        addressRegion: Luxembourg
+                        addressCountry: Luxembourg
+                        postalCode: '24004'
+                        postOfficeBoxNumber: ''
+                    availability:
+                      type: Property
+                      value: 'yes'
+                    byteSize:
+                      type: Property
+                      value: 43503
+                    checksum:
+                      type: Property
+                      value: H3FR.
+                    compressionFormat:
+                      type: Property
+                      value: ''
+                    belongsToDataset:
+                      type: Relationship
+                      object: urn:ngsi-ld:Dataset:items:CHIF:23645981
+                    dataProvider:
+                      type: Property
+                      value: Meloda.org
+                    modified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1970-07-14T10:48:19Z'
+                    description:
+                      type: Property
+                      value:
+                      - Distribution of open data portals in csv
+                    documentation:
+                      type: Property
+                      value: []
+                    downloadURL:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:DistributionDCAT-AP:items:HVWX:12201868
+                      - urn:ngsi-ld:DistributionDCAT-AP:items:ICPI:96947751
+                    format:
+                      type: Property
+                      value: ' text/csv'
+                    hasPolicy:
+                      type: Property
+                      value: Open data policy.
+                    language:
+                      type: Property
+                      value:
+                      - EN
+                      - ES
+                    license:
+                      type: Property
+                      value: CC-BY
+                    conformsTo:
+                      type: Property
+                      value: []
+                    location:
+                      type: Property
+                      value:
+                        type: Point
+                        coordinates:
+                        - -67.057831
+                        - 67.968509
+                    mediaType:
+                      type: Property
+                      value: ''
+                    packagingFormat:
+                      type: Property
+                      value: zip
+                    issued:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1997-05-06T05:04:10Z'
+                    rights:
+                      type: Property
+                      value: copyleft
+                    spatialResolutionInMeters:
+                      type: Property
+                      value:
+                      - 0.5
+                      - 0.5
+                    status:
+                      type: Property
+                      value: Withdrawn
+                    temporalResolution:
+                      type: Property
+                      value:
+                      - 2
+                      - 10
+                    title:
+                      type: Property
+                      value:
+                      - Dataset base
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DCAT-AP/master/context.jsonld
+components:
+  schemas:
+    Distribution:
+      $ref: https://smart-data-models.github.io/dataModel.DCAT-AP/Distribution/model.yaml#/Distribution
