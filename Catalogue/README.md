@@ -7,7 +7,7 @@ Version: 1.0.1
 Catalogue of datasets compliant with DCAT-AP specification version 2.1.1.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.DCAT-AP/Catalogue/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.DCAT-AP/Catalogue/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.DCAT-AP/blob/master/Catalogue/doc/spec.md)
 

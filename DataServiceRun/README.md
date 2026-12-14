@@ -9,7 +9,7 @@ A representation of one specific run of a data service (e.g. DataServiceDCAT-AP)
 This data model does not belong to the DCAT 2.1.0 standard, it is an extension that will be proposed for adoption.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.DCAT-AP/DataServiceRun/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.DCAT-AP/DataServiceRun/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.DCAT-AP/blob/master/DataServiceRun/doc/spec.md)
 
