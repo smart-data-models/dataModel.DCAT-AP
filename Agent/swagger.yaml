@@ -1,52 +1,107 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Agent: 
-      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/Agent/model.yaml#/Agent"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.DCAT-AP/Agent/swagger.yaml
 info:
-  description:  |
-    Agent Schema definition based on DCAT-AP 2.1.1 specification
   title: Agent
-  version: "1.0.1"
-openapi: "3.0.0"
-
+  description: Agent Schema definition based on DCAT-AP 2.1.1 specification
+  version: 1.0.1
+externalDocs:
+  description: Agent data model
+  url: https://github.com/smart-data-models/dataModel.DCAT-AP/tree/master/Agent
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getAgentEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - Agent
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Agent
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Agent'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/Agent/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/Agent/examples/example.json"
+                  - id: urn:ngsi-ld:id:ZLHO:07918336
+                    type: Agent
+                    address:
+                      streetAddress: 2 Rue Mercier
+                      addressLocality: Luxembourg
+                      addressRegion: Luxembourg
+                      addressCountry: Luxembourg
+                      postalCode: '2985 '
+                      postOfficeBoxNumber: ''
+                    name:
+                    - Agent 10
+                    - Agente 10
+                    Type: EU Publications office
+                    location:
+                      type: Point
+                      coordinates:
+                      - 12.934074
+                      - -149.532943
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DCAT-AP/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/Agent/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/Agent/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:id:ZLHO:07918336
+                    type: Agent
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: 2 Rue Mercier
+                        addressLocality: Luxembourg
+                        addressRegion: Luxembourg
+                        addressCountry: Luxembourg
+                        postalCode: '2985 '
+                        postOfficeBoxNumber: ''
+                    name:
+                      type: Property
+                      value:
+                      - Agent 10
+                      - Agente 10
+                    Type:
+                      type: Property
+                      value: EU Publications office
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 12.934074
+                        - -149.532943
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DCAT-AP/master/context.jsonld
+components:
+  schemas:
+    Agent:
+      $ref: https://smart-data-models.github.io/dataModel.DCAT-AP/Agent/model.yaml#/Agent

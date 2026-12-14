@@ -1,52 +1,203 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Catalogue: 
-      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/Catalogue/model.yaml#/Catalogue"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.DCAT-AP/Catalogue/swagger.yaml
 info:
-  description:  |
-    Catalogue of datasets compliant with DCAT-AP specification version 2.1.1.
   title: Catalogue
-  version: "1.0.1"
-openapi: "3.0.0"
-
+  description: Catalogue of datasets compliant with DCAT-AP specification version 2.1.1.
+  version: 1.0.1
+externalDocs:
+  description: Catalogue data model
+  url: https://github.com/smart-data-models/dataModel.DCAT-AP/tree/master/Catalogue
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getCatalogueEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - Catalogue
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Catalogue
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Catalogue'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/Catalogue/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/Catalogue/examples/example.json"
+                  - id: urn:ngsi-ld:Catalogue:id:LMVP:18269678
+                    type: Catalogue
+                    address:
+                      streetAddress: 2 Rue Mercier
+                      addressLocality: Luxembourg
+                      addressRegion: Luxembourg
+                      addressCountry: Luxembourg
+                      postalCode: '2985 '
+                      postOfficeBoxNumber: ''
+                    catalog:
+                    - urn:ngsi-ld:Catalogue:items:LZMQ:44249979
+                    - urn:ngsi-ld:Catalogue:items:PECX:02526105
+                    creator:
+                    - Role fact sport shoulder blue direction probably order.
+                    dataset:
+                    - urn:ngsi-ld:Catalogue:dataset:ZBCW:95668818
+                    description:
+                    - Interesting art recently book girl yard represent book. Garden style wish blood your ground size.
+                    hasPart:
+                    - urn:ngsi-ld:Catalogue:hasPart:GVZM:66676591
+                    homepage: ngsi-ld:Catalogue:homepage:ZFAW:13633782
+                    isPartOf: urn:ngsi-ld:Catalogue:isPartOf:NXBZ:88517287
+                    language:
+                    - ES
+                    - DE
+                    license: Creative Commons 3.0 International
+                    location:
+                      type: Point
+                      coordinates:
+                      - -83.400987
+                      - 0.152532
+                    modified: '1982-09-02T03:16:28Z'
+                    publisher: Spanish data portal
+                    record:
+                    - Catalogue.items.HLGA.73285516
+                    - Catalogue.items.IHOB.85266800
+                    issued: '2004-08-22T22:32:47Z'
+                    rights: ''
+                    spatial:
+                    - type: Point
+                      coordinates:
+                      - 57.234944
+                      - 52.840273
+                    themeTaxonomy:
+                    - Want couple him finally responsibility begin. Coach join down new major. Happy yard letter then return member.
+                    - Politics road two question offer white. Recognize fight keep blue person create be. Radio edge or improve less special future. Itself detail computer exist.
+                    title:
+                    - title first
+                    - Secondary title.
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DCAT-AP/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/Catalogue/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/Catalogue/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:Catalogue:id:LMVP:18269678
+                    type: Catalogue
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: 2 Rue Mercier
+                        addressLocality: Luxembourg
+                        addressRegion: Luxembourg
+                        addressCountry: Luxembourg
+                        postalCode: '2985 '
+                        postOfficeBoxNumber: ''
+                    catalog:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Catalogue:items:LZMQ:44249979
+                      - urn:ngsi-ld:Catalogue:items:PECX:02526105
+                    creator:
+                      type: Relationship
+                      object:
+                      - ''
+                    dataset:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Catalogue:dataset:ZBCW:95668818
+                    description:
+                      type: Property
+                      value:
+                      - ''
+                    hasPart:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Catalogue:hasPart:GVZM:66676591
+                    homepage:
+                      type: Property
+                      value: Catalogue:homepage:ZFAW:13633782
+                    isPartOf:
+                      type: Relationship
+                      object: urn:ngsi-ld:Catalogue:isPartOf:NXBZ:88517287
+                    language:
+                      type: Property
+                      value:
+                      - ES
+                      - DE
+                    license:
+                      type: Property
+                      value: Creative Commons 3.0 International
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -83.400987
+                        - 0.152532
+                    modified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1982-09-02T03:16:28Z'
+                    publisher:
+                      type: Property
+                      value: Spain open data portal
+                    record:
+                      type: Relationship
+                      object:
+                      - Catalogue.items.HLGA.73285516
+                      - Catalogue.items.IHOB.85266800
+                    issued:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2004-08-22T22:32:47Z'
+                    rights:
+                      type: Property
+                      value: ''
+                    spatial:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 57.234944
+                        - 52.840273
+                    themeTaxonomy:
+                      type: Property
+                      value:
+                      - Tourism
+                      - Economy
+                    title:
+                      type: Property
+                      value:
+                      - New catalogue
+                      - Nuevo catalogo
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DCAT-AP/master/context.jsonld
+components:
+  schemas:
+    Catalogue:
+      $ref: https://smart-data-models.github.io/dataModel.DCAT-AP/Catalogue/model.yaml#/Catalogue

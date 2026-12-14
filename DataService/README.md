@@ -7,7 +7,7 @@ Version: 1.0.0
 Data Service adapted from DCAT-AP 3.0.0 specification, but extended with additional properties and compatible with NGSI standard
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.DCAT-AP/DataService/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.DCAT-AP/DataService/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.DCAT-AP/blob/master/DataService/doc/spec.md)
 

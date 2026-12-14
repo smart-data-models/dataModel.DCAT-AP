@@ -1,52 +1,127 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    DataServiceRun: 
-      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/DataServiceRun/model.yaml#/DataServiceRun"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.DCAT-AP/DataServiceRun/swagger.yaml
 info:
-  description:  |
-    A representation of one specific run of a data service (e.g. DataServiceDCAT-AP).
   title: DataServiceRun
-  version: "0.0.1"
-openapi: "3.0.0"
-
+  description: A representation of one specific run of a data service (e.g. DataServiceDCAT-AP).
+  version: 0.0.1
+externalDocs:
+  description: DataServiceRun data model
+  url: https://github.com/smart-data-models/dataModel.DCAT-AP/tree/master/DataServiceRun
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getDataServiceRunEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - DataServiceRun
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - DataServiceRun
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/DataServiceRun'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/DataServiceRun/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/DataServiceRun/examples/example.json"
+                  - id: urn:ngsi-ld:DataServiceRun:example-1234
+                    type: DataServiceRun
+                    configuration:
+                    - parameter: param1
+                      value: '10'
+                    - parameter: param2
+                      value: '3'
+                    dateCreated: '2022-06-21T08:24:35.905712+02:00'
+                    dateModified: '2022-06-22T09:24:35.905712+02:00'
+                    description: This is a representation of one specific run of a data service.
+                    resultEntities:
+                    - urn:ngsi-ld:KeyPerformanceIndicator:example3
+                    - urn:ngsi-ld:KeyPerformanceIndicator:example4
+                    resultExternal:
+                    - http://1.2.3.4:5678/files/example-file-3
+                    - http://1.2.3.4:5678/files/example-file-4
+                    sourceEntities:
+                    - urn:ngsi-ld:Organization:example1
+                    - urn:ngsi-ld:Organization:example2
+                    sourceExternal:
+                    - http://1.2.3.4:5678/files/example-file-1
+                    - http://1.2.3.4:5678/files/example-file-2
+                    service: urn:ngsi-ld:DataServiceDCAT-AP:example
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DCAT-AP/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/DataServiceRun/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/DataServiceRun/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:DataServiceRun:example-1234
+                    type: DataServiceRun
+                    configuration:
+                      type: Property
+                      value:
+                      - parameter: param1
+                        value: '10'
+                      - parameter: param2
+                        value: '3'
+                    dateCreated:
+                      type: Property
+                      value: '2022-06-21T08:24:35.905712+02:00'
+                    dateModified:
+                      type: Property
+                      value: '2022-06-22T09:24:35.905712+02:00'
+                    description:
+                      type: Property
+                      value: This is a representation of one specific run of a data service.
+                    resultEntities:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:KeyPerformanceIndicator:example3
+                      - urn:ngsi-ld:KeyPerformanceIndicator:example4
+                    resultExternal:
+                      type: Property
+                      value:
+                      - http://1.2.3.4:5678/files/example-file-3
+                      - http://1.2.3.4:5678/files/example-file-4
+                    sourceEntities:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Organization:example1
+                      - urn:ngsi-ld:Organization:example2
+                    sourceExternal:
+                      type: Property
+                      value:
+                      - http://1.2.3.4:5678/files/example-file-1
+                      - http://1.2.3.4:5678/files/example-file-2
+                    service:
+                      type: Relationship
+                      object: urn:ngsi-ld:DataServiceDCAT-AP:example
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.DCAT-AP/master/context.jsonld
+components:
+  schemas:
+    DataServiceRun:
+      $ref: https://smart-data-models.github.io/dataModel.DCAT-AP/DataServiceRun/model.yaml#/DataServiceRun

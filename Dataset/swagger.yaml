@@ -1,52 +1,438 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Dataset: 
-      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/Dataset/model.yaml#/Dataset"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.DCAT-AP/Dataset/swagger.yaml
 info:
-  description:  |
-    Dataset Schema definition based on DCAT-AP 3.0.0 specification.
   title: Dataset
-  version: "3.0.0"
-openapi: "3.0.0"
-
+  description: Dataset Schema definition based on DCAT-AP 3.0.0 specification.
+  version: 3.0.0
+externalDocs:
+  description: Dataset data model
+  url: https://github.com/smart-data-models/dataModel.DCAT-AP/tree/master/Dataset
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getDatasetEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - Dataset
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Dataset
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Dataset'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/Dataset/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/Dataset/examples/example.json"
+                  - id: urn:ngsi-ld:Dataset:id:VESI:23278568
+                    type: Dataset
+                    accessMechanism: Level3AccessMechanism
+                    accessRights: https://creativecommons.org/licenses/by/4.0/legalcode.es
+                    accuralPeriodicity: weekly
+                    addressesAvailable: true
+                    applicableLegislation:
+                    - Regulation 883/2004
+                    - Regulation 465/2012
+                    belongsToCatalogue: urn:ngsi-ld:Catalogue:items:MWVK:61846917
+                    conformsTo:
+                    - http://www.opengis.net/def/crs/EPSG/0/28992
+                    - http://data.europa.eu/eli/reg/2014/1312/oj
+                    contactPoint:
+                    - email: wheatfarm@email.com
+                    - email: vehiculoelectrico@ava.es
+                    creator:
+                    - Comunidad de Madrid
+                    description:
+                      languageMap:
+                        en: Tourist accommodation in its different types and categories in the Community of Madrid.
+                        de: Touristische Unterkünfte in ihren verschiedenen Arten und Kategorien in der Gemeinschaft Madrid.
+                        es: Alojamientos turísticos en sus diferentes modalidades y categorias de la Comunidad de Madrid.
+                        fr: L'hébergement touristique dans ses différents types et catégories dans la Communauté de Madrid.
+                        it: Gli alloggi turistici nelle loro diverse tipologie e categorie nella Comunità di Madrid.
+                        ja: マドリッド州内の様々なタイプやカテゴリーの観光宿泊施設。
+                        ko: 마드리드 커뮤니티의 다양한 유형과 카테고리의 관광 숙박 시설.
+                        zh: 马德里大区不同类型和类别的旅游住宿。
+                        el: Τουριστικά καταλύματα σε διάφορους τύπους και κατηγορίες στην Κοινότητα της Μαδρίτης.
+                        nl: Toeristische accommodatie in de verschillende soorten en categorieën in de gemeente Madrid.
+                        fi: Matkailijoiden majoitustyypit ja -luokat Madridin alueella.
+                    dissemination: Level2Dissemination
+                    disseminationOrganization: https://url_to_organization.org
+                    distribution:
+                    - urn:ngsi-ld:Distribution:items:KJVK:30944451
+                    - urn:ngsi-ld:Distribution:items:MMWU:84196227
+                    geolocation: true
+                    hasVersion:
+                    - urn:ngsi-ld:Dataset:items:SQSB:90831182
+                    - urn:ngsi-ld:Dataset:items:FFVZ:69502935
+                    identifier:
+                    - urn:ngsi-ld:Dataset:items:MBNQ:57176010
+                    - urn:ngsi-ld:Dataset:items:DDDJ:93242038
+                    inSeries:
+                    - urn:ngsi-ld:Dataset:id:HUZY:681332655
+                    - urn:ngsi-ld:Dataset:id:HUZY:681970245
+                    isReferencedBy:
+                    - urn:ngsi-ld:Dataset:items:YQRP:33454193
+                    - urn:ngsi-ld:Dataset:items:RBND:48628164
+                    isVersionOf:
+                    - urn:ngsi-ld:Dataset:items:AMAC:16896252
+                    - urn:ngsi-ld:Dataset:items:IPSO:04920226
+                    issued: '1983-07-16T12:51:26Z'
+                    keyword:
+                    - alojamiento
+                    - apartamento rural
+                    - apartamento turístico
+                    - campamento de turismo
+                    - camping
+                    - casa rural
+                    - casas de huéspedes
+                    - hostal
+                    - hostel
+                    - hosteria
+                    - hotel
+                    - hotel rural
+                    - hotel-apartamento
+                    - pension
+                    - vivienda de uso turístico
+                    landingPage:
+                    - urn:ngsi-ld:Dataset:items:UMBA:72418275
+                    - urn:ngsi-ld:Dataset:items:GUKW:86586813
+                    language:
+                    - EN
+                    - SP
+                    license: AGPL-3.0
+                    modified: '2015-07-13T03:09:32Z'
+                    otherIdentifier:
+                    - urn:ngsi-ld:Dataset:items:ZNYR:18053145
+                    - urn:ngsi-ld:Dataset:items:ICBO:96194869
+                    page:
+                    - urn:ngsi-ld:Dataset:items:EDTJ:28919577
+                    - urn:ngsi-ld:Dataset:items:GKJO:30040605
+                    provenance:
+                    - '1'
+                    - '2'
+                    publisher: Comunidad de madrid
+                    qualifiedAttribution:
+                    - urn:ngsi-ld:Agent:2567369057
+                    - urn:ngsi-ld:Agent:6457369057
+                    qualifiedRelation:
+                    - urn:ngsi-ld:Dataset:items:ITFK:67369057
+                    - urn:ngsi-ld:Dataset:items:ZJWX:10596189
+                    relation:
+                    - urn:ngsi-ld:Dataset:items:FXEY:35067714
+                    - urn:ngsi-ld:Dataset:items:YYOL:47950545
+                    reputation: Level2Reputation
+                    reputationOrganization: https://url_to_organization.org
+                    sample:
+                    - urn:ngsi-ld:Dataset:items:QJPZ:50290394
+                    - urn:ngsi-ld:Dataset:items:ZSSA:73451152
+                    source:
+                    - urn:ngsi-ld:Dataset:items:YSWN:41266715
+                    spatial:
+                    - type: Point
+                      coordinates:
+                      - 9.922458
+                      - 109.478534
+                    spatialResolution: 0.6
+                    standardization: Level4Standardization
+                    standardizationSource: https://www.w3.org/
+                    temporal:
+                    - '2023-04-03T02:35:57Z'
+                    temporalResolution:
+                    - PT15M
+                    theme:
+                    - Economy
+                    - Tourism
+                    title:
+                      languageMap:
+                        en: Tourist accommodation in its different types and categories in the Community of Madrid.
+                        de: Touristische Unterkünfte in ihren verschiedenen Arten und Kategorien in der Gemeinschaft Madrid.
+                        es: Alojamientos turísticos en sus diferentes modalidades y categorias de la Comunidad de Madrid.
+                        fr: L'hébergement touristique dans ses différents types et catégories dans la Communauté de Madrid.
+                        it: Gli alloggi turistici nelle loro diverse tipologie e categorie nella Comunità di Madrid.
+                        ja: マドリッド州内の様々なタイプやカテゴリーの観光宿泊施設。
+                        ko: 마드리드 커뮤니티의 다양한 유형과 카테고리의 관광 숙박 시설.
+                        zh: 马德里大区不同类型和类别的旅游住宿。
+                        el: Τουριστικά καταλύματα σε διάφορους τύπους και κατηγορίες στην Κοινότητα της Μαδρίτης.
+                        nl: Toeristische accommodatie in de verschillende soorten en categorieën in de gemeente Madrid.
+                        fi: Matkailijoiden majoitustyypit ja -luokat Madridin alueella.
+                    Type: service
+                    validationSchema: https://raw.githubusercontent.com/smart-data-models/dataModel.DCAT-AP/refs/heads/master/Dataset/schema.json
+                    version: '3.0'
+                    versionNotes:
+                    - With temporal evolution
+                    wasGeneratedBy:
+                    - datos.gob.es
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.DCAT-AP/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.DCAT-AP/Dataset/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.DCAT-AP/Dataset/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:Dataset:id:HUZY:68185655
+                    type: Dataset
+                    accessMechanism:
+                      type: Property
+                      value: Level3AccessMechanism
+                    accessRights:
+                      type: Property
+                      value: https://creativecommons.org/licenses/by/4.0/legalcode.es
+                    accuralPeriodicity:
+                      type: Property
+                      value: two years
+                    addressesAvailable:
+                      type: Property
+                      value: true
+                    applicableLegislation:
+                      type: Property
+                      value:
+                      - Regulation 883/2004
+                      - Regulation 465/2012
+                    belongsToCatalogue:
+                      type: Relationship
+                      object: urn:ngsi-ld:Catalogue:items:MWVK:61846917
+                    conformsTo:
+                      type: Property
+                      value:
+                      - http://www.opengis.net/def/crs/EPSG/0/28992
+                      - http://data.europa.eu/eli/reg/2014/1312/oj
+                    contactPoint:
+                      type: Property
+                      value:
+                      - email: wheatfarm@email.com
+                      - email: vehiculoelectrico@ava.es
+                    creator:
+                      type: Property
+                      value:
+                      - Comunidad de Madrid
+                    description:
+                      type: LanguageProperty
+                      languageMap:
+                        en: Tourist accommodation in its different types and categories in the Community of Madrid.
+                        de: Touristische Unterkünfte in ihren verschiedenen Arten und Kategorien in der Gemeinschaft Madrid.
+                        es: Alojamientos turísticos en sus diferentes modalidades y categorias de la Comunidad de Madrid.
+                        fr: L'hébergement touristique dans ses différents types et catégories dans la Communauté de Madrid.
+                        it: Gli alloggi turistici nelle loro diverse tipologie e categorie nella Comunità di Madrid.
+                        ja: マドリッド州内の様々なタイプやカテゴリーの観光宿泊施設。
+                        ko: 마드리드 커뮤니티의 다양한 유형과 카테고리의 관광 숙박 시설.
+                        zh: 马德里大区不同类型和类别的旅游住宿。
+                        el: Τουριστικά καταλύματα σε διάφορους τύπους και κατηγορίες στην Κοινότητα της Μαδρίτης.
+                        nl: Toeristische accommodatie in de verschillende soorten en categorieën in de gemeente Madrid.
+                        fi: Matkailijoiden majoitustyypit ja -luokat Madridin alueella.
+                    dissemination:
+                      type: Property
+                      value: Level2Dissemination
+                    disseminationOrganization:
+                      type: Property
+                      value: https://url_to_organization.org
+                    distribution:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Distribution:items:KJVK:30944451
+                      - urn:ngsi-ld:Distribution:items:MMWU:84196227
+                    geolocation:
+                      type: Property
+                      value: true
+                    hasVersion:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Dataset:id:ASDF:68185655
+                      - urn:ngsi-ld:Dataset:id:ASDF:78185655
+                    identifier:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Dataset:items:MBNQ:57176010
+                      - urn:ngsi-ld:Dataset:items:DDDJ:93242038
+                    inSeries:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Dataset:id:HUZY:681332655
+                      - urn:ngsi-ld:Dataset:id:HUZY:681970245
+                    isReferencedBy:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Dataset:items:HJNK:88711880
+                      - urn:ngsi-ld:Dataset:items:MDEO:95193079
+                    isVersionOf:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Dataset:items:RBWE:31388012
+                      - urn:ngsi-ld:Dataset:items:GATZ:02632837
+                    issued:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-10-01T15:46:46Z'
+                    keyword:
+                      type: Property
+                      value:
+                      - alojamiento
+                      - apartamento rural
+                      - apartamento turístico
+                      - campamento de turismo
+                      - camping
+                      - casa rural
+                      - casas de huéspedes
+                      - hostal
+                      - hostel
+                      - hosteria
+                      - hotel
+                      - hotel rural
+                      - hotel-apartamento
+                      - pension
+                      - vivienda de uso turístico
+                    landingPage:
+                      type: Property
+                      value:
+                      - htps://meloda.org
+                    language:
+                      type: Property
+                      value:
+                      - EN
+                      - ES
+                    license:
+                      type: Property
+                      value: AGPL-3.0
+                    modified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-07-01T10:27:59Z'
+                    otherIdentifier:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Dataset:items:ZNYR:18053145
+                      - urn:ngsi-ld:Dataset:items:ICBO:96194869
+                    page:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Dataset:items:EDTJ:28919577
+                      - urn:ngsi-ld:Dataset:items:GKJO:30040605
+                    provenance:
+                      type: Property
+                      value:
+                      - '1'
+                      - '2'
+                    publisher:
+                      type: Property
+                      value: Comunidad de madrid
+                    qualifiedAttribution:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Agent:2567369057
+                      - urn:ngsi-ld:Agent:6457369057
+                    qualifiedRelation:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Dataset:items:ITFK:67369057
+                      - urn:ngsi-ld:Dataset:items:ZJWX:10596189
+                    relation:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Dataset:items:LGBY:74926949
+                      - urn:ngsi-ld:Dataset:items:ZAUC:79968579
+                    reputation:
+                      type: Property
+                      value: Level2Reputation
+                    reputationOrganization:
+                      type: Property
+                      value: https://url_to_organization.org
+                    sample:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Dataset:items:MLHW:64299003
+                      - urn:ngsi-ld:Dataset:items:GNXL:59256807
+                    source:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Dataset:items:YSWN:41266715
+                    spatial:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 22.1394715
+                        - -7.100602
+                    spatialResolution:
+                      type: Property
+                      value: 0.6
+                    standardization:
+                      type: Property
+                      value: Level4Standardization
+                    standardizationSource:
+                      type: Property
+                      value: https://www.w3.org/
+                    temporal:
+                      type: Property
+                      value:
+                      - '2023-04-03T02:35:57Z'
+                    temporalResolution:
+                      type: Property
+                      value:
+                      - PT15M
+                    theme:
+                      type: Property
+                      value:
+                      - Economy
+                      - Tourism
+                    title:
+                      type: LanguageProperty
+                      languageMap:
+                        en: Tourist accommodation in its different types and categories in the Community of Madrid.
+                        de: Touristische Unterkünfte in ihren verschiedenen Arten und Kategorien in der Gemeinschaft Madrid.
+                        es: Alojamientos turísticos en sus diferentes modalidades y categorias de la Comunidad de Madrid.
+                        fr: L'hébergement touristique dans ses différents types et catégories dans la Communauté de Madrid.
+                        it: Gli alloggi turistici nelle loro diverse tipologie e categorie nella Comunità di Madrid.
+                        ja: マドリッド州内の様々なタイプやカテゴリーの観光宿泊施設。
+                        ko: 마드리드 커뮤니티의 다양한 유형과 카테고리의 관광 숙박 시설.
+                        zh: 马德里大区不同类型和类别的旅游住宿。
+                        el: Τουριστικά καταλύματα σε διάφορους τύπους και κατηγορίες στην Κοινότητα της Μαδρίτης.
+                        nl: Toeristische accommodatie in de verschillende soorten en categorieën in de gemeente Madrid.
+                        fi: Matkailijoiden majoitustyypit ja -luokat Madridin alueella.
+                    Type:
+                      type: Property
+                      value: service
+                    validationSchema:
+                      type: Property
+                      value: https://raw.githubusercontent.com/smart-data-models/dataModel.DCAT-AP/refs/heads/master/Dataset/schema.json
+                    version:
+                      type: Property
+                      value: '3.0'
+                    versionNotes:
+                      type: Property
+                      value:
+                      - With temporal evolution
+                    wasGeneratedBy:
+                      type: Property
+                      value:
+                      - meloda Team
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.DCAT-AP/context.jsonld
+components:
+  schemas:
+    Dataset:
+      $ref: https://smart-data-models.github.io/dataModel.DCAT-AP/Dataset/model.yaml#/Dataset
